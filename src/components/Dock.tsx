@@ -3,8 +3,12 @@ import { Tooltip } from "react-tooltip";
 import gsap from "gsap";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
+import useWindowStore from "#store/window";
+import { type WindowKey } from "#store/window";
 
 const Dock = () => {
+  const { openWindow, closeWindow, windows } = useWindowStore();
+
   const dockRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -57,7 +61,18 @@ const Dock = () => {
   }, []);
 
   const toggleApp = (app: { id: string; canOpen: boolean }) => {
-    console.log(app);
+    if (!app.canOpen) return;
+
+    const windowKey = app.id as WindowKey;
+    const window = windows[windowKey];
+
+    if (window.isOpen) {
+      closeWindow(windowKey);
+    } else {
+      openWindow(windowKey);
+    }
+
+    console.log(window);
   };
 
   return (
