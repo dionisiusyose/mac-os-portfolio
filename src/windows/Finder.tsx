@@ -2,7 +2,7 @@ import WindowControls from "#components/WindowControls";
 import { locations } from "#constants/index";
 import WindowWrapper from "#hoc/WindowWrapper";
 import useLocationStore, { type ActiveLocationValue } from "#store/location";
-import useWindowStore from "#store/window";
+import useWindowStore, { type WindowKey } from "#store/window";
 import clsx from "clsx";
 import { Search } from "lucide-react";
 
@@ -18,6 +18,8 @@ const Finder = () => {
     if (item.fileType === "pdf") return openWindow("resume");
     if (["fig", "url"].includes(item.fileType) && "href" in item && item.href)
       return window.open(item.href, "_blank");
+
+    openWindow(`${item.fileType}${item.kind}` as WindowKey, item);
   };
 
   const renderList = (name: string, items: ActiveLocationValue[]) => (
