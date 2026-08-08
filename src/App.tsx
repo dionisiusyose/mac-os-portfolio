@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import { Draggable } from "gsap/Draggable";
 
-import { Dock, Navbar, Welcome } from "#components/index";
+import { Dock, Home, Navbar, Welcome } from "#components/index";
 import {
   Terminal,
   Safari,
@@ -28,6 +28,7 @@ const App = () => {
       <Text />
       <Image />
       <Contact />
+      <Home />
     </main>
   );
 };
