@@ -29,7 +29,7 @@ const setupTextHover = (
   container: HTMLElement | null,
   type: keyof typeof FONT_WEIGHTS,
 ) => {
-  if (!container) return () => {}; // tetap return function kosong, bukan undefined
+  if (!container) return () => {};
 
   const letters = container.querySelectorAll("span");
   const { min, max, default: base } = FONT_WEIGHTS[type];
