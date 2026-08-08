@@ -176,11 +176,4 @@ This portfolio is designed to be forked and re-skinned without touching componen
 
 ---
 
-## 👤 Author
-
-**Dionisius Yose**
-GitHub: [@dionisiusyose](https://github.com/dionisiusyose)
-
----
-
 If you like this project, consider giving it a ⭐ on GitHub!
